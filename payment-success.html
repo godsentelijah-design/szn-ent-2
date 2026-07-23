@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment successful | SZN.ENT</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="assets/favicon.svg" />
+  </head>
+  <body>
+    <main class="wrap" style="min-height: 100vh; display: grid; place-items: center;">
+      <section class="panel" style="max-width: 640px; text-align: center; padding: 36px;">
+        <img src="assets/szn-ent-logo.svg" alt="SZN.ENT logo" style="width: 180px; margin-bottom: 20px;" />
+        <div class="eyebrow" style="margin-bottom: 12px;">✓ Payment confirmed</div>
+        <h1 style="margin-top: 0;">Your ticket is secured</h1>
+        <p id="summary">Your payment was received and your QR ticket is ready.</p>
+        <div id="transaction-status" class="eyebrow" style="display: inline-block; margin-top: 14px;">Checking payment status…</div>
+        <div id="ticket-meta" style="margin-top: 16px; text-align: left; padding: 14px 18px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);"></div>
+        <div id="qr-ticket" style="margin-top: 18px;"></div>
+        <div class="actions" style="justify-content: center; margin-top: 22px;">
+          <a class="btn primary" href="events.html">Back to events</a>
+          <a class="btn ghost" href="dashboard.html">Go to dashboard</a>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const ref = params.get('reference') || 'demo-ref';
+      const amount = params.get('amount') || '5000';
+      const email = params.get('email') || 'guest@szn.ent';
+      const summary = document.getElementById('summary');
+      const status = document.getElementById('transaction-status');
+      const ticketMeta = document.getElementById('ticket-meta');
+      const qr = document.getElementById('qr-ticket');
+
+      summary.textContent = `Reference ${ref} • ${amount} paid by ${email}. A receipt and ticket were queued for delivery.`;
+
+      async function loadTransaction() {
+        try {
+          const response = await fetch(`/api/verify-payment/${encodeURIComponent(ref)}`);
+          const payload = await response.json();
+          if (payload?.transaction) {
+            const transaction = payload.transaction;
+            const label = transaction.status === 'successful' ? 'Successful' : transaction.status === 'failed' ? 'Failed' : transaction.status === 'refunded' ? 'Refunded' : 'Pending';
+            status.textContent = `Status: ${label}`;
+            ticketMeta.innerHTML = `
+              <p style="margin: 0 0 8px; color: var(--accent-2);"><strong>Event:</strong> ${transaction.eventName || 'Illusion Party 4'}</p>
+              <p style="margin: 0 0 8px;"><strong>Reference:</strong> ${transaction.reference}</p>
+              <p style="margin: 0 0 8px;"><strong>Ticket:</strong> ${transaction.ticketId || 'Generating…'}</p>
+              <p style="margin: 0;"><strong>Payment method:</strong> ${transaction.paymentMethod || 'card'}</p>
+            `;
+            if (transaction.qrCode) {
+              qr.innerHTML = transaction.qrCode;
+            }
+          } else {
+            status.textContent = 'Status: Pending';
+            qr.innerHTML = `<div style="padding: 18px; border-radius: 12px; background: rgba(255,255,255,0.08);">Verification is still processing.</div>`;
+          }
+        } catch (error) {
+          status.textContent = 'Status: Pending';
+          qr.innerHTML = `<div style="padding: 18px; border-radius: 12px; background: rgba(255,255,255,0.08);">Verification is still processing.</div>`;
+        }
+      }
+
+      loadTransaction();
+    </script>
+  </body>
+</html>

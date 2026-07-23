@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Organizer Dashboard | SZN.ENT</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="assets/favicon.svg" />
+  </head>
+  <body>
+    <script>
+      if (localStorage.getItem('userRole') !== 'organizer') {
+        window.location.href = 'login.html';
+      }
+    </script>
+
+    <header>
+      <div class="wrap">
+        <nav>
+          <a class="brand" href="index2.html">
+            <img src="assets/logo.svg" alt="SZN.ENT logo" style="height: 36px; width: auto;" />
+          </a>
+          <div class="nav-links">
+            <a href="events.html">Events</a>
+            <a href="#" onclick="logout(event)" style="color: var(--danger);">Logout</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap" style="padding-top: 20px;">
+      <section class="panel" style="margin-bottom: 20px;">
+        <div class="eyebrow">💼 Organizer workspace</div>
+        <h1 style="margin-bottom: 8px;">SZN.ENT organizer control center</h1>
+        <p>Track wallet health, payout readiness, and every successful ticket sale in one calm view.</p>
+      </section>
+
+      <section class="stats" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+        <div class="stat-card">
+          <div class="value" id="wallet-balance">₦0</div>
+          <div class="label">Wallet balance</div>
+        </div>
+        <div class="stat-card">
+          <div class="value" id="ticket-sales">0</div>
+          <div class="label">Total ticket sales</div>
+        </div>
+        <div class="stat-card">
+          <div class="value" id="revenue">₦0</div>
+          <div class="label">Revenue analytics</div>
+        </div>
+        <div class="stat-card">
+          <div class="value" id="pending-withdrawals">₦0</div>
+          <div class="label">Pending withdrawals</div>
+        </div>
+      </section>
+
+      <section class="grid" style="margin-top: 20px;">
+        <div class="panel">
+          <h3>Withdrawal request</h3>
+          <form id="withdraw-form">
+            <label>Amount
+              <input id="withdraw-amount" type="number" min="1000" step="1000" placeholder="50000" required />
+            </label>
+            <label>Bank account
+              <input id="bank-account" type="text" placeholder="Access Bank • 0123456789" required />
+            </label>
+            <button class="btn primary" type="submit">Request payout</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>Payout settings</h3>
+          <div class="task">
+            <span>Bank account</span>
+            <strong id="saved-bank">Not set</strong>
+          </div>
+          <div class="task">
+            <span>Last payout</span>
+            <strong>Pending review</strong>
+          </div>
+          <div class="task">
+            <span>Commission</span>
+            <strong>5%</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top: 20px;">
+        <h3>Transaction history</h3>
+        <div id="history-list" class="tasks"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">hello@szn.ent • Built for premium event operators</div>
+    </footer>
+
+    <script>
+      function logout(e) {
+        e.preventDefault();
+        localStorage.removeItem('userRole');
+        localStorage.removeItem('adminAuth');
+        window.location.href = 'login.html';
+      }
+
+      async function renderOrganizerData() {
+        try {
+          const response = await fetch('/api/transactions');
+          const payload = await response.json();
+          const history = Array.isArray(payload.transactions) ? payload.transactions : [];
+          localStorage.setItem('organizerHistory', JSON.stringify(history));
+
+          const totalSales = history.length;
+          const revenue = history.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+          const balance = Math.max(0, revenue - 20000);
+          const pending = Math.min(25000, balance);
+          document.getElementById('wallet-balance').textContent = `₦${balance.toLocaleString()}`;
+          document.getElementById('ticket-sales').textContent = totalSales;
+          document.getElementById('revenue').textContent = `₦${revenue.toLocaleString()}`;
+          document.getElementById('pending-withdrawals').textContent = `₦${pending.toLocaleString()}`;
+
+          const historyList = document.getElementById('history-list');
+          historyList.innerHTML = history.length ? history.slice(0, 6).map((item) => `
+            <div class="task">
+              <span>${item.eventName || 'Ticket sale'} • ${item.email || 'guest'} • ${item.reference}</span>
+              <strong>${item.status || 'Pending'}</strong>
+            </div>
+          `).join('') : '<div class="task"><span>No transactions recorded yet.</span><strong>—</strong></div>';
+        } catch (error) {
+          const history = JSON.parse(localStorage.getItem('organizerHistory') || '[]');
+          const totalSales = history.length;
+          const revenue = history.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+          document.getElementById('wallet-balance').textContent = `₦${Math.max(0, revenue - 20000).toLocaleString()}`;
+          document.getElementById('ticket-sales').textContent = totalSales;
+          document.getElementById('revenue').textContent = `₦${revenue.toLocaleString()}`;
+          document.getElementById('pending-withdrawals').textContent = `₦${Math.min(25000, Math.max(0, revenue - 20000)).toLocaleString()}`;
+        }
+      }
+
+      document.getElementById('withdraw-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const amount = document.getElementById('withdraw-amount').value;
+        const bank = document.getElementById('bank-account').value;
+        document.getElementById('saved-bank').textContent = bank;
+        await fetch('/api/withdrawals', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ amount, bank })
+        });
+        alert(`Withdrawal request for ₦${Number(amount).toLocaleString()} submitted.`);
+      });
+
+      renderOrganizerData();
+    </script>
+  </body>
+</html>

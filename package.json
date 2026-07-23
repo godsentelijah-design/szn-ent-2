@@ -1,0 +1,10 @@
+{
+  "name": "event-brand-hdml",
+  "version": "1.0.0",
+  "description": "Premium event ticketing platform with Paystack-ready flows and dashboards",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

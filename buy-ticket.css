@@ -1,0 +1,203 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#121212;
+color:#FFF2D2;
+line-height:1.6;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:80px;
+background:#121212;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 70px;
+border-bottom:1px solid rgba(255,255,255,.08);
+z-index:1000;
+}
+
+.logo{
+font-size:30px;
+font-weight:bold;
+color:#F7D38C;
+letter-spacing:2px;
+}
+
+.nav-links{
+display:flex;
+list-style:none;
+gap:30px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#F7D38C;
+transition:.3s;
+font-weight:500;
+}
+
+.nav-links a:hover{
+color:white;
+}
+
+/* HERO */
+
+.hero{
+margin-top:120px;
+text-align:center;
+padding:50px 20px;
+}
+
+.hero h1{
+font-size:55px;
+margin-bottom:10px;
+}
+
+.hero p{
+font-size:18px;
+color:#BDBDBD;
+}
+
+/* BOOKING CARD */
+
+.booking-card{
+width:90%;
+max-width:900px;
+margin:40px auto;
+background:#1B1B1B;
+padding:40px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,.45);
+}
+
+/* HEADINGS */
+
+.booking-card h2{
+color:#F7D38C;
+margin:35px 0 15px;
+}
+
+/* INPUTS */
+
+input,
+select{
+width:100%;
+padding:15px;
+margin-bottom:18px;
+border:none;
+border-radius:12px;
+background:#2A2A2A;
+color:white;
+font-size:16px;
+outline:none;
+}
+
+input:focus,
+select:focus{
+border:2px solid #F7D38C;
+}
+
+/* PAYMENT */
+
+.payment-options{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+margin-bottom:30px;
+}
+
+.payment-options label{
+background:#222;
+padding:18px;
+border-radius:15px;
+cursor:pointer;
+transition:.3s;
+}
+
+.payment-options label:hover{
+background:#2F2F2F;
+}
+
+/* SUMMARY */
+
+.summary{
+margin-top:30px;
+padding:25px;
+background:#181818;
+border-radius:18px;
+}
+
+.summary p,
+.summary h3{
+display:flex;
+justify-content:space-between;
+margin:12px 0;
+}
+
+/* TERMS */
+
+.terms{
+margin:30px 0;
+}
+
+/* BUTTON */
+
+.pay-btn{
+width:100%;
+padding:18px;
+font-size:18px;
+font-weight:bold;
+border:none;
+border-radius:50px;
+cursor:pointer;
+background:linear-gradient(90deg,#FF4D8D,#8A5BFF);
+color:white;
+transition:.35s;
+}
+
+.pay-btn:hover{
+transform:translateY(-4px);
+box-shadow:0 10px 30px rgba(255,77,141,.35);
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.navbar{
+padding:20px;
+flex-direction:column;
+height:auto;
+}
+
+.nav-links{
+flex-wrap:wrap;
+justify-content:center;
+margin-top:15px;
+}
+
+.hero h1{
+font-size:38px;
+}
+
+.booking-card{
+padding:25px;
+}
+
+.payment-options{
+grid-template-columns:1fr;
+}
+
+}

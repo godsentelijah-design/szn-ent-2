@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luminara Events | Brand Experience</title>
+    <style>
+      :root {
+        --bg: #07111f;
+        --panel: rgba(255, 255, 255, 0.08);
+        --panel-strong: rgba(255, 255, 255, 0.14);
+        --text: #f7f9ff;
+        --muted: #98a3bc;
+        --accent: #7c8cff;
+        --accent-2: #21d5c2;
+        --danger: #ff5f7e;
+        --shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(124, 140, 255, 0.28), transparent 24%),
+          linear-gradient(135deg, #07111f 0%, #0d172a 50%, #030814 100%);
+        min-height: 100vh;
+      }
+
+      a { color: inherit; text-decoration: none; }
+      .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+
+      header {
+        padding: 20px 0 8px;
+        position: sticky;
+        top: 0;
+        backdrop-filter: blur(12px);
+        background: rgba(7, 17, 31, 0.6);
+        z-index: 20;
+      }
+
+      nav {
+        display: flex; justify-content: space-between; align-items: center;
+      }
+
+      .brand {
+        display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      }
+
+      .brand-mark {
+        width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        box-shadow: inset 0 1px 1px rgba(255,255,255,.35);
+      }
+
+      .nav-links { display: flex; gap: 16px; color: var(--muted); }
+      .nav-links a:hover { color: var(--text); }
+
+      .hero {
+        display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; padding: 46px 0 24px; align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; background: rgba(255,255,255,.08);
+        border: 1px solid rgba(255,255,255,.1); border-radius: 999px; color: #dfe7ff; font-size: 0.9rem;
+      }
+
+      h1 { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.06; margin: 16px 0 12px; }
+      .hero p { color: var(--muted); font-size: 1.06rem; line-height: 1.75; max-width: 620px; }
+      .actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+      .btn {
+        padding: 12px 16px; border-radius: 999px; border: 1px solid transparent; font-weight: 700;
+      }
+      .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #02101d; }
+      .btn.ghost { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.14); }
+
+      .hero-card, .panel, .stat-card {
+        background: var(--panel); border: 1px solid rgba(255,255,255,.1); border-radius: 24px; box-shadow: var(--shadow);
+      }
+
+      .hero-card {
+        padding: 20px; display: grid; gap: 16px;
+      }
+
+      .hero-card .mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .mini-card { padding: 12px; border-radius: 16px; background: var(--panel-strong); }
+      .mini-card strong { display: block; font-size: 1rem; margin-bottom: 6px; }
+      .mini-card span { color: var(--muted); font-size: 0.9rem; }
+
+      .events-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 14px; }
+      .event-card { padding: 16px; border-radius: 20px; background: var(--panel); border: 1px solid rgba(255,255,255,.1); box-shadow: var(--shadow); }
+      .event-card .tag { display: inline-block; padding: 6px 10px; border-radius: 999px; background: rgba(124, 140, 255, 0.18); color: #dfe7ff; font-size: 0.8rem; margin-bottom: 10px; }
+      .event-card h4 { margin: 0 0 8px; font-size: 1.05rem; }
+      .event-card p { margin: 0 0 10px; color: var(--muted); line-height: 1.6; font-size: 0.95rem; }
+      .event-meta { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 0.9rem; }
+      .event-meta strong { color: var(--text); }
+
+      .section { padding: 22px 0 8px; }
+      .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 20px; }
+      .panel { padding: 20px; }
+      .panel h3 { margin: 0 0 10px; font-size: 1.1rem; }
+      .panel p { color: var(--muted); line-height: 1.7; }
+
+      .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+      .stat-card { padding: 14px; }
+      .stat-card .value { font-size: 1.3rem; font-weight: 800; margin-bottom: 4px; }
+      .stat-card .label { color: var(--muted); font-size: 0.88rem; }
+
+      .dashboard {
+        display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; margin-top: 12px;
+      }
+      .tasks { display: grid; gap: 10px; margin-top: 10px; }
+      .task { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.05); }
+      .task .dot { width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; display: inline-block; }
+      .dot.green { background: var(--accent-2); }
+      .dot.pink { background: var(--danger); }
+      .dot.blue { background: var(--accent); }
+
+      .bar-group { display: grid; gap: 10px; margin-top: 12px; }
+      .bar { display: grid; gap: 6px; }
+      .bar .row { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.92rem; }
+      .bar-track { height: 8px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.1); }
+      .bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+
+      footer { padding: 28px 0 44px; color: var(--muted); font-size: 0.95rem; }
+
+      @media (max-width: 900px) {
+        .hero, .grid, .dashboard { grid-template-columns: 1fr; }
+        .stats { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav>
+          <a class="brand" href="#">
+            <span class="brand-mark">✦</span>
+            <span>Luminara</span>
+          </a>
+          <div class="nav-links">
+            <a href="#story">Story</a>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <span class="eyebrow">✨ Immersive event experiences for modern brands</span>
+          <h1>Design the kind of launch people want to relive.</h1>
+          <p>Luminara turns product drops, community nights, and brand activations into cinematic moments with smart planning, live energy, and calm backstage control.</p>
+          <div class="actions">
+            <a class="btn primary" href="#dashboard">View admin board</a>
+            <a class="btn ghost" href="#story">See the concept</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="mini-grid">
+            <div class="mini-card">
+              <strong>12k+</strong>
+              <span>Attendees planned</span>
+            </div>
+            <div class="mini-card">
+              <strong>96%</strong>
+              <span>On-time delivery</span>
+            </div>
+            <div class="mini-card">
+              <strong>4.9/5</strong>
+              <span>Client satisfaction</span>
+            </div>
+            <div class="mini-card">
+              <strong>24/7</strong>
+              <span>Ops support</span>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Live event pulse</h3>
+            <p>Guest arrival is trending 18% ahead of forecast, while the activation zone remains comfortably under budget.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="story" class="section grid">
+        <div class="panel">
+          <h3>Why brands choose Luminara</h3>
+          <p>Every experience is shaped around mood, movement, and message. From intimate dinners to rooftop launches, the team blends storytelling, hospitality, and operational precision into one seamless event arc.</p>
+          <div class="stats">
+            <div class="stat-card">
+              <div class="value">38</div>
+              <div class="label">Signature concepts</div>
+            </div>
+            <div class="stat-card">
+              <div class="value">11</div>
+              <div class="label">Cities activated</div>
+            </div>
+            <div class="stat-card">
+              <div class="value">$420k</div>
+              <div class="label">Avg. spend managed</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>What the experience looks like</h3>
+          <p>Visual identity, sound design, flow mapping, and real-time operations all work in concert so the audience feels the event, not the logistics.</p>
+          <div class="bar-group">
+            <div class="bar">
+              <div class="row"><span>Guest journey</span><span>92%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:92%"></div></div>
+            </div>
+            <div class="bar">
+              <div class="row"><span>Activation impact</span><span>88%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+            </div>
+            <div class="bar">
+              <div class="row"><span>Team coordination</span><span>95%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:95%"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="panel">
+          <h3>Upcoming events</h3>
+          <p>Browse the next experiences on the calendar and see where the energy is heading next.</p>
+          <div class="events-grid">
+            <div class="event-card">
+              <span class="tag">Aug 18 • Rooftop</span>
+              <h4>Midnight Rooftop Launch</h4>
+              <p>A cinematic evening with live sound, immersive lighting, and a private chef tasting.</p>
+              <div class="event-meta"><span>VIP access</span><strong>120 seats</strong></div>
+            </div>
+            <div class="event-card">
+              <span class="tag">Sep 02 • Garden</span>
+              <h4>Neon Garden Social</h4>
+              <p>Layered installations, cocktail storytelling, and a high-energy community welcome.</p>
+              <div class="event-meta"><span>Open invite</span><strong>300 guests</strong></div>
+            </div>
+            <div class="event-card">
+              <span class="tag">Sep 21 • Studio</span>
+              <h4>Private Brand Retreat</h4>
+              <p>A focused retreat for founders, creators, and brand partners with intimate programming.</p>
+              <div class="event-meta"><span>By request</span><strong>50 guests</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="dashboard" class="section dashboard">
+        <div class="panel">
+          <h3>Personal admin dashboard</h3>
+          <p>Keep the backstage calm while the room feels electric. This view gives a founder-style snapshot of priorities, velocity, and upcoming moves.</p>
+          <div class="tasks">
+            <div class="task"><span><span class="dot green"></span>Approve final lighting cue</span><strong>09:30</strong></div>
+            <div class="task"><span><span class="dot blue"></span>Confirm guest list sync</span><strong>10:15</strong></div>
+            <div class="task"><span><span class="dot pink"></span>Review sponsor welcome script</span><strong>11:00</strong></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Tonight at a glance</h3>
+          <div class="stats">
+            <div class="stat-card">
+              <div class="value">82%</div>
+              <div class="label">Checklist complete</div>
+            </div>
+            <div class="stat-card">
+              <div class="value">14</div>
+              <div class="label">Vendor calls left</div>
+            </div>
+            <div class="stat-card">
+              <div class="value">$8.2k</div>
+              <div class="label">Buffer remaining</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        hello@luminara.events • Built for modern launches and intimate cultural nights
+      </div>
+    </footer>
+  </body>
+</html>

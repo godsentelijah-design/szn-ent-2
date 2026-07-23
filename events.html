@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SZN.ENT Events</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .events-grid {
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+        gap: 25px;
+        margin-top: 30px;
+      }
+
+      .event-card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 20px;
+        max-width: 100%;
+        overflow: hidden;
+        margin: 0 auto;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.);
+        transition: all 0.3s;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+
+      .event-card:hover {
+        border-color: rgba(124, 140, 255, 0.3);
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(124, 140, 255, 0.15);
+      }
+
+      .event-image {
+        width: 100%;
+        min-height: 500px;
+        background: linear-gradient(135deg, #7c8cff 0%, #21d5c2 100%);
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+        font-size: 14px;
+        text-align: center;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+        flex-shrink: 0;
+      }
+
+      .event-card:hover .event-image {
+        transform: scale(1.04);
+      }
+
+      .event-image.img-1 {
+        background: linear-gradient(135deg, #7c8cff 0%, #21d5c2 100%);
+      }
+
+      .event-image.img-2 {
+        background: linear-gradient(135deg, #ff5f7e 0%, #ff9a56 100%);
+      }
+
+      .event-image.img-3 {
+        background: linear-gradient(135deg, #21d5c2 0%, #7c8cff 100%);
+      }
+
+      .event-card-content {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 8px 12px;
+        background: rgba(124, 140, 255, 0.2);
+        color: var(--accent);
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .event-card h4 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .event-card p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .event-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 12px;
+        margin-top: auto;
+      }
+
+      .event-meta span {
+        color: var(--muted);
+      }
+
+      .event-meta strong {
+        color: var(--accent-2);
+        font-weight: 600;
+      }
+
+      .ticket-cta {
+        margin-top: 40px;
+        padding: 30px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .ticket-cta h3 {
+        margin-top: 0;
+        margin-bottom: 10px;
+        font-size: 22px;
+      }
+
+      .ticket-cta p {
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+
+      .stepper {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+
+      .stepper-step {
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .stepper-step.active {
+        background: rgba(124, 140, 255, 0.2);
+        color: var(--accent);
+      }
+
+      .step {
+        display: none;
+      }
+
+      .step.active {
+        display: block;
+      }
+
+      .payment-options {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+
+      .payment-card {
+        padding: 18px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        cursor: pointer;
+      }
+
+      .payment-card:hover,
+      .payment-card.selected {
+        transform: translateY(-4px);
+        border-color: rgba(124, 140, 255, 0.25);
+        background: rgba(124, 140, 255, 0.12);
+      }
+
+      .payment-card h4 {
+        margin: 0 0 10px;
+        font-size: 16px;
+      }
+
+      .payment-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .payment-verification {
+        margin-top: 24px;
+        padding: 18px 22px;
+        border-radius: 12px;
+        background: rgba(33, 213, 194, 0.08);
+        border: 1px solid rgba(33, 213, 194, 0.18);
+      }
+
+      .payment-verification h4 {
+        margin: 0 0 10px;
+        font-size: 16px;
+      }
+
+      .payment-verification p {
+        margin: 0;
+        color: var(--text);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .step-actions {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 24px;
+        flex-wrap: wrap;
+      }
+
+      .step-actions button {
+        padding: 12px 18px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font-weight: 700;
+        transition: background 0.2s ease, transform 0.2s ease;
+      }
+
+      .step-actions .btn-primary {
+        background: var(--accent);
+        color: var(--bg);
+      }
+
+      .step-actions .btn-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--text);
+      }
+
+      .step-actions button:hover {
+        transform: translateY(-2px);
+      }
+
+      .buy-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 16px;
+        padding: 12px 18px;
+        border-radius: 10px;
+        background: var(--accent);
+        color: var(--bg);
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .buy-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(124, 140, 255, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav>
+          <a class="brand" href="index2.html">
+            <span class="brand-mark">✦</span>
+            <span>SZN.ENT</span>
+          </a>
+          <div class="nav-links">
+            <a href="index2.html">Home</a>
+            <a href="about2.html">About</a>
+            <a href="events.html">Events</a>
+            <a href="media2.html">Gallary</a>
+            <a href="dashboard.html">login</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="section">
+        <div class="panel">
+          <h3>Upcoming events</h3>
+          <p>Explore the next experiences shaping the SZN.ENT calendar.</p>
+          <div class="events-grid">
+            <div class="event-card">
+              <div class="event-image img-1">� After Exams Paper Auchi</div>
+              <div class="event-card-content">
+                <span class="tag">Jul 18 • Auchi</span>
+                <h4>After Exams Paper Auchi</h4>
+                <p>Celebrate the end of exams with an unforgettable night. Free entry for all!</p>
+                <div class="event-meta"><span>Entry</span><strong>FREE</strong></div>
+                <a href="#buy-ticket.html" class="buy-button">GET tickets</a>
+              </div>
+            </div>
+            <div class="event-card">
+              <div class="event-image">
+                <img src="image1.png" alt="Illusion Party 4">
+              </div>
+              <div class="event-card-content">
+                <span class="tag">Aug 21 • COMING SOON</span>
+                <h4>Illusion Party 4</h4>
+                <p>Experience the ultimate illusion with premium entertainment and exclusive vibes.</p>
+                <div class="event-meta"><span>Price</span><strong>₦5,000</strong></div>
+                <a href="#buy-ticket.html" class="buy-button">Get ticket (Limited 200)</a>
+              </div>
+            </div>
+            <div class="event-card">
+              <div class="event-image">
+                <img src="image2.jpeg" alt="FLY HOUSE">
+              </div>
+              <div class="event-card-content">
+                <span class="tag">July 17 • EDONIMOSE APARTMENT</span>
+                <h4>FLY HOUSE</h4>
+                <p>Immersive lighting, curated sound, and late-night energy for a new release.</p>
+                <div class="event-meta"><span>Tickets sold</span><strong>3,000</strong></div>
+                <a href="#buy-ticket.html" class="buy-button">Buy tickets</a>
+              </div>
+            </div>
+            <div class="event-card">
+              <div class="event-image">
+                <img src="7.png" alt="Neon Garden Social">
+              </div>
+              <div class="event-card-content">
+                <span class="tag">Sep 02 • COMING SOON</span>
+                <h4>Neon Garden Social</h4>
+                <p>A lush, high-style gathering with installations and elevated hospitality.</p>
+                <div class="event-meta"><span>Open invite</span><strong>300 guests</strong></div>
+                <a href="#buy-ticket.html" class="buy-button">Buy tickets</a>
+              </div>
+            </div>
+            <div class="event-card">
+              <div class="event-image">
+                <img src="image0.png" alt="edsu after party">
+              </div>
+              <div class="event-card-content">
+                <span class="tag">Sep 21 • Studio</span>
+                <h4>Private Brand Retreat</h4>
+                <p>Intimate programming for founders, creators, and strategic brand partners.</p>
+                <div class="event-meta"><span>By request</span><strong>50 guests</strong></div>
+                <a href="#buy-ticket.html" class="buy-button">Buy tickets</a>
+              </div>
+            </div>
+          </div>
+
+         

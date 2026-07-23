@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SZN.ENT | Experience The Extraordinary</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#121212;
+color:#fff;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:20px 80px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(18,18,18,.85);
+backdrop-filter:blur(15px);
+z-index:999;
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+
+font-size:32px;
+font-weight:800;
+letter-spacing:2px;
+color:#F7D38C;
+
+}
+
+nav ul{
+
+display:flex;
+list-style:none;
+gap:35px;
+
+}
+
+nav ul li a{
+
+text-decoration:none;
+color:#FFF2D2;
+font-size:15px;
+transition:.35s;
+
+}
+
+nav ul li a:hover{
+
+color:#F7D38C;
+
+}
+
+/* HERO */
+
+.hero{
+
+position:relative;
+height:100vh;
+overflow:hidden;
+
+}
+
+.slide{
+
+position:absolute;
+width:100%;
+height:100%;
+opacity:0;
+transition:1s ease;
+
+}
+
+.slide.active{
+
+opacity:1;
+
+}
+
+.slide img{
+
+width:100%;
+height:100%;
+object-fit:cover;
+filter:brightness(.35);
+
+}
+
+.overlay{
+
+position:absolute;
+top:50%;
+left:8%;
+transform:translateY(-50%);
+max-width:650px;
+z-index:2;
+
+}
+
+.overlay h1{
+
+font-size:72px;
+font-weight:800;
+line-height:1.1;
+margin-bottom:20px;
+
+}
+
+.overlay span{
+
+color:#F7D38C;
+
+}
+
+.overlay p{
+
+font-size:18px;
+color:#ddd;
+margin-bottom:35px;
+line-height:1.8;
+
+}
+
+.buttons{
+
+display:flex;
+gap:20px;
+
+}
+
+.btn{
+
+padding:16px 35px;
+border-radius:50px;
+text-decoration:none;
+font-weight:600;
+transition:.4s;
+
+}
+
+.primary{
+
+background:linear-gradient(90deg,#FF4D8D,#8A5BFF);
+color:white;
+
+}
+
+.primary:hover{
+
+transform:translateY(-4px);
+
+}
+
+.secondary{
+
+border:2px solid #F7D38C;
+color:#F7D38C;
+
+}
+
+.secondary:hover{
+
+background:#F7D38C;
+color:#111;
+
+}
+
+.scroll{
+
+position:absolute;
+bottom:30px;
+left:50%;
+transform:translateX(-50%);
+font-size:13px;
+letter-spacing:3px;
+color:#F7D38C;
+animation:bounce 2s infinite;
+
+}
+
+@keyframes bounce{
+
+50%{
+
+transform:translate(-50%,-10px);
+
+}
+
+}
+
+@media(max-width:900px){
+
+nav{
+
+padding:20px;
+
+}
+
+nav ul{
+
+display:none;
+
+}
+
+.overlay{
+
+left:25px;
+right:25px;
+
+}
+
+.overlay h1{
+
+font-size:45px;
+
+}
+
+.overlay p{
+
+font-size:16px;
+
+}
+
+.buttons{
+
+flex-direction:column;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+
+SZN.ENT
+
+</div>
+
+<ul>
+
+<li><a href="index2.html">Home</a></li>
+
+<li><a href="about2.html">About</a></li>
+
+<li><a href="events.html">Events</a></li>
+
+<li><a href="media2.html">Gallery</a></li>
+
+<li><a href="contact.html">Contact</a></li>
+
+<li><a href="login.html">Admin</a></li>
+
+</ul>
+
+</nav>
+
+<section class="hero">
+
+<div class="slide active">
+
+<img src="images/event1.jpg">
+
+<div class="overlay">
+
+<h1>
+
+Experience The
+
+<span>Night</span>
+
+Like Never Before
+
+</h1>
+
+<p>
+
+SZN.ENT creates unforgettable parties, concerts and exclusive experiences where music, fashion and culture come together.
+
+</p>
+
+<div class="buttons">
+
+<a href="events.html" class="btn primary">
+
+Explore Events
+
+</a>
+
+<a href="buy-ticket.html" class="btn secondary">
+
+Buy Tickets
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="slide">
+
+<img src="images/event2.jpg">
+
+<div class="overlay">
+
+<h1>
+
+Every Ticket
+
+Unlocks A
+
+<span>Memory.</span>
+
+</h1>
+
+<p>
+
+Join thousands of people creating moments worth remembering.
+
+</p>
+
+<div class="buttons">
+
+<a href="buy-ticket.html" class="btn primary">
+
+Get Ticket
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="slide">
+
+<img src="images/event3.jpg">
+
+<div class="overlay">
+
+<h1>
+
+Where
+
+<span>Culture</span>
+
+Meets Entertainment
+
+</h1>
+
+<p>
+
+Discover premium nightlife and unforgettable experiences.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="scroll">
+
+SCROLL
+
+</div>
+
+</section>
+<!-- ========================= -->
+<!-- FEATURED EVENTS -->
+<!-- ========================= -->
+
+<section class="featured">
+
+<div class="title">
+
+<h2>🔥 Featured Events</h2>
+
+<p>
+Discover what's happening next. Book early before tickets sell out.
+</p>
+
+</div>
+
+<div class="event-slider">
+
+<div class="event-card">
+
+<img src="illusion.png">
+
+<div class="event-info">
+
+<span class="badge">TRENDING</span>
+
+<h3>The Illusion Party</h3>
+
+<p>📍 Club Truth, Benin City</p>
+
+<p>📅 22 August 2026</p>
+
+<p class="price">From ₦2,000</p>
+
+<a href="buy-ticket.html">Buy Ticket</a>
+
+</div>
+
+</div>
+
+<div class="event-card">
+
+<img src="fly house.png">
+
+<div class="event-info">
+
+<span class="badge">VIP</span>
+
+<h3>FLY HOUSE</h3>
+
+<p>📍 ENIMOSE APARTMENTS</p>
+
+<p>17 JULY 2026</p>
+
+<p class="price">From ₦5,000</p>
+
+<a href="buy-ticket.html">Buy Ticket</a>
+
+</div>
+
+</div>
+
+<div class="event-card">
+
+<img src="images/event6.jpg">
+
+<div class="event-info">
+
+<span class="badge">NEW</span>
+
+<h3>Glow In The Dark</h3>
+
+<p>📍 Abuja</p>
+
+<p>📅 October 2026</p>
+
+<p class="price">From ₦3,000</p>
+
+<a href="buy-ticket.html">Buy Ticket</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- COUNTDOWN -->
+<!-- ========================= -->
+
+<section class="countdown">
+
+<h2>Next Event Starts In</h2>
+
+<div id="timer">
+
+<div>
+
+<h1 id="days">00</h1>
+
+<span>Days</span>
+
+</div>
+
+<div>
+
+<h1 id="hours">00</h1>
+
+<span>Hours</span>
+
+</div>
+
+<div>
+
+<h1 id="minutes">00</h1>
+
+<span>Minutes</span>
+
+</div>
+
+<div>
+
+<h1 id="seconds">00</h1>
+
+<span>Seconds</span>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- WHY US -->
+<!-- ========================= -->
+
+<section class="why">
+
+<h2>Why Choose SZN.ENT?</h2>
+
+<div class="why-grid">
+
+<div class="why-card">
+
+<h3>🎉 Premium Events</h3>
+
+<p>
+Carefully curated nightlife, concerts and exclusive experiences.
+</p>
+
+</div>
+
+<div class="why-card">
+
+<h3>🎟 Instant Tickets</h3>
+
+<p>
+Receive your QR ticket immediately after successful payment.
+</p>
+
+</div>
+
+<div class="why-card">
+
+<h3>🔒 Secure Payments</h3>
+
+<p>
+Fast and secure checkout powered by trusted payment gateways.
+</p>
+
+</div>
+
+<div class="why-card">
+
+<h3>✨ Amazing Memories</h3>
+
+<p>
+Every event is designed to create unforgettable moments.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.featured{
+
+padding:90px 8%;
+background:#121212;
+
+}
+
+.title{
+
+text-align:center;
+margin-bottom:50px;
+
+}
+
+.title h2{
+
+font-size:42px;
+color:#F7D38C;
+
+}
+
+.title p{
+
+margin-top:15px;
+color:#bbb;
+
+}
+
+.event-slider{
+
+display:flex;
+gap:30px;
+overflow-x:auto;
+scroll-behavior:smooth;
+padding-bottom:20px;
+
+}
+
+.event-slider::-webkit-scrollbar{
+
+display:none;
+
+}
+
+.event-card{
+
+min-width:340px;
+background:#1B1B1B;
+border-radius:20px;
+overflow:hidden;
+transition:.4s;
+box-shadow:0 15px 30px rgba(0,0,0,.4);
+
+}
+
+.event-card:hover{
+
+transform:translateY(-10px);
+
+}
+
+.event-card img{
+
+width:100%;
+height:240px;
+object-fit:cover;
+
+}
+
+.event-info{
+
+padding:25px;
+
+}
+
+.badge{
+
+background:#FF4D8D;
+padding:6px 14px;
+border-radius:30px;
+font-size:12px;
+
+}
+
+.event-info h3{
+
+margin:18px 0;
+
+}
+
+.price{
+
+margin:15px 0;
+font-size:22px;
+font-weight:bold;
+color:#F7D38C;
+
+}
+
+.event-info a{
+
+display:inline-block;
+margin-top:10px;
+padding:12px 28px;
+background:linear-gradient(90deg,#FF4D8D,#8A5BFF);
+color:white;
+text-decoration:none;
+border-radius:50px;
+
+}
+
+.countdown{
+
+padding:100px 20px;
+text-align:center;
+
+}
+
+#timer{
+
+display:flex;
+justify-content:center;
+gap:35px;
+margin-top:40px;
+flex-wrap:wrap;
+
+}
+
+#timer div{
+
+background:#1B1B1B;
+padding:35px;
+border-radius:20px;
+width:140px;
+
+}
+
+#timer h1{
+
+font-size:50px;
+color:#F7D38C;
+
+}
+
+.why{
+
+padding:100px 8%;
+
+}
+
+.why h2{
+
+text-align:center;
+font-size:40px;
+margin-bottom:50px;
+
+}
+
+.why-grid{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+
+}
+
+.why-card{
+
+background:#1B1B1B;
+padding:35px;
+border-radius:20px;
+transition:.4s;
+
+}
+
+.why-card:hover{
+
+transform:translateY(-8px);
+
+}
+
+</style>
+
+<script>
+
+const eventDate=new Date("August 22, 2026 16:00:00").getTime();
+
+setInterval(()=>{
+
+const now=new Date().getTime();
+
+const gap=eventDate-now;
+
+document.getElementById("days").innerHTML=Math.floor(gap/(1000*60*60*24));
+
+document.getElementById("hours").innerHTML=Math.floor((gap%(1000*60*60*24))/(1000*60*60));
+
+document.getElementById("minutes").innerHTML=Math.floor((gap%(1000*60*60))/(1000*60));
+
+document.getElementById("seconds").innerHTML=Math.floor((gap%(1000*60))/1000);
+
+},1000);
+
+</script>
+<!-- ========================= -->
+<!-- STATISTICS -->
+<!-- ========================= -->
+
+<section class="stats">
+
+<h2>Trusted By Thousands</h2>
+
+<div class="stats-grid">
+
+<div class="stat-box">
+<h1 class="counter" data-target="25">0</h1>
+<p>Events Hosted</p>
+</div>
+
+<div class="stat-box">
+<h1 class="counter" data-target="18000">0</h1>
+<p>Tickets Sold</p>
+</div>
+
+<div class="stat-box">
+<h1 class="counter" data-target="99">0</h1>
+<p>% Happy Guests</p>
+</div>
+
+<div class="stat-box">
+<h1 class="counter" data-target="50">0</h1>
+<p>Brand Partners</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- GALLERY -->
+<!-- ========================= -->
+
+<section class="gallery-preview">
+
+<div class="title">
+
+<h2>Event Highlights</h2>
+
+<p>
+Relive unforgettable moments from previous SZN.ENT experiences.
+</p>
+
+</div>
+
+<div class="gallery-slider">
+
+<img src="11.png">
+<img src="10.png">
+<img src="22.png">
+<img src="9.png">
+<img src="34.png">
+<img src="23.png">
+
+</div>
+
+</section>
+</p>
+
+<a href="media.html">
+
+VIEW GALLARY
+
+</a>
+
+</section>
+
+<!-- ========================= -->
+<!-- TESTIMONIALS -->
+<!-- ========================= -->
+
+<section class="reviews">
+
+<h2>What People Say</h2>
+
+<div class="review-grid">
+
+<div class="review">
+
+⭐⭐⭐⭐⭐
+
+<p>
+
+"The Illusion Party was one of the craziest experiences I've ever had. Everything was organized perfectly."
+
+</p>
+
+<h4>- David O.</h4>
+
+</div>
+
+<div class="review">
+
+⭐⭐⭐⭐⭐
+
+<p>
+
+"The atmosphere was insane. Definitely buying VIP next time."
+
+</p>
+
+<h4>- Sarah A.</h4>
+
+</div>
+
+<div class="review">
+
+⭐⭐⭐⭐⭐
+
+<p>
+
+"SZN.ENT never disappoints. The ticket process was fast and stress-free."
+
+</p>
+
+<h4>- Emmanuel K.</h4>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- CALL TO ACTION -->
+<!-- ========================= -->
+
+<section class="cta">
+
+<h1>
+
+Ready For The Next Experience?
+
+</h1>
+
+<p>
+
+Reserve your ticket today before they're sold out.
+
+</p>
+
+<a href="buy-ticket.html">
+
+GET YOUR TICKET
+
+</a>
+
+</section>
+
+<style>
+
+/* STATISTICS */
+
+.stats{
+
+padding:100px 8%;
+text-align:center;
+
+}
+
+.stats h2{
+
+font-size:42px;
+margin-bottom:50px;
+color:#F7D38C;
+
+}
+
+.stats-grid{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px;
+
+}
+
+.stat-box{
+
+background:#1B1B1B;
+padding:40px;
+border-radius:20px;
+transition:.4s;
+
+}
+
+.stat-box:hover{
+
+transform:translateY(-8px);
+
+}
+
+.stat-box h1{
+
+font-size:55px;
+color:#F7D38C;
+
+}
+
+/* GALLERY */
+
+.gallery-preview{
+
+padding:100px 8%;
+
+}
+
+.gallery-slider{
+
+display:flex;
+overflow-x:auto;
+gap:20px;
+padding-top:40px;
+scroll-behavior:smooth;
+
+}
+
+.gallery-slider::-webkit-scrollbar{
+
+display:none;
+
+}
+
+.gallery-slider img{
+
+width:350px;
+height:450px;
+object-fit:cover;
+border-radius:20px;
+transition:.4s;
+
+}
+
+.gallery-slider img:hover{
+
+transform:scale(1.05);
+
+}
+
+/* REVIEWS */
+
+.reviews{
+
+padding:100px 8%;
+text-align:center;
+
+}
+
+.review-grid{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+margin-top:50px;
+
+}
+
+.review{
+
+background:#1B1B1B;
+padding:35px;
+border-radius:20px;
+
+}
+
+.review p{
+
+margin:20px 0;
+color:#ddd;
+
+}
+
+/* CTA */
+
+.cta{
+
+padding:120px 20px;
+text-align:center;
+background:linear-gradient(135deg,#1B1B1B,#111);
+
+}
+
+.cta h1{
+
+font-size:55px;
+margin-bottom:20px;
+
+}
+
+.cta p{
+
+color:#bbb;
+margin-bottom:40px;
+
+}
+
+.cta a{
+
+display:inline-block;
+padding:18px 45px;
+border-radius:50px;
+text-decoration:none;
+background:linear-gradient(90deg,#FF4D8D,#8A5BFF);
+color:white;
+font-weight:700;
+transition:.4s;
+
+}
+
+.cta a:hover{
+
+transform:translateY(-5px);
+
+}
+
+</style>
+
+<script>
+
+/* COUNTER */
+
+const counters=document.querySelectorAll(".counter");
+
+counters.forEach(counter=>{
+
+const update=()=>{
+
+const target=+counter.getAttribute("data-target");
+
+const count=+counter.innerText;
+
+const speed=120;
+
+const increment=target/speed;
+
+if(count<target){
+
+counter.innerText=Math.ceil(count+increment);
+
+setTimeout(update,20);
+
+}else{
+
+counter.innerText=target;
+
+}
+
+};
+
+update();
+
+});
+
+</script>
+<!-- ========================= -->
+<!-- SPONSORS -->
+<!-- ========================= -->
+
+<section class="sponsors">
+
+<h2>Trusted Partners</h2>
+
+<div class="sponsor-slider">
+
+<img src="30.png" alt="">
+<img src="29.png" alt="">
+<img src="28.png" alt="">
+<img src="27.png" alt="">
+<img src="images/sponsor5.png" alt="">
+<img src="images/sponsor6.png" alt="">
+<img src="images/sponsor7.png" alt="">
+<img src="images/sponsor8.png" alt="">
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- NEWSLETTER -->
+<!-- ========================= -->
+
+<section class="newsletter">
+
+<h2>Stay Updated</h2>
+
+<p>
+
+Be the first to know about upcoming events, exclusive ticket drops and VIP experiences.
+
+</p>
+
+<form>
+
+<input
+type="email"
+placeholder="Enter your email address"
+required>
+
+<button>
+
+Subscribe
+
+</button>
+
+</form>
+
+</section>
+
+<!-- ========================= -->
+<!-- FOOTER -->
+<!-- ========================= -->
+
+<footer>
+
+<div class="footer-grid">
+
+<div>
+
+<h2>SZN.ENT</h2>
+
+<p>
+
+Creating unforgettable experiences through music, entertainment and culture.
+
+</p>
+
+</div>
+
+<div>
+
+<h3>Quick Links</h3>
+
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="events.html">Events</a>
+<a href="gallery.html">Gallery</a>
+<a href="buy-ticket.html">Buy Ticket</a>
+
+</div>
+
+<div>
+
+<h3>Support</h3>
+
+<a href="#">Privacy Policy</a>
+<a href="#">Terms & Conditions</a>
+<a href="#">FAQs</a>
+<a href="contact.html">Contact</a>
+
+</div>
+
+<div>
+
+<h3>Follow Us</h3>
+
+<a href="#">Instagram</a>
+<a href="#">TikTok</a>
+<a href="#">Facebook</a>
+<a href="#">X (Twitter)</a>
+
+</div>
+
+</div>
+
+<hr>
+
+<p class="copyright">
+
+© 2026 SZN.ENT. All Rights Reserved.
+
+</p>
+
+</footer>
+
+<!-- BACK TO TOP -->
+
+<button id="topBtn">
+
+↑
+
+</button>
+
+<style>
+
+/* SPONSORS */
+
+.sponsors{
+
+padding:90px 8%;
+text-align:center;
+
+}
+
+.sponsor-slider{
+
+display:flex;
+gap:60px;
+overflow-x:auto;
+padding:40px 0;
+
+}
+
+.sponsor-slider::-webkit-scrollbar{
+
+display:none;
+
+}
+
+.sponsor-slider img{
+
+height:60px;
+filter:grayscale(100%);
+opacity:.7;
+transition:.4s;
+
+}
+
+.sponsor-slider img:hover{
+
+opacity:1;
+filter:none;
+transform:scale(1.1);
+
+}
+
+/* NEWSLETTER */
+
+.newsletter{
+
+padding:100px 20px;
+text-align:center;
+background:#181818;
+
+}
+
+.newsletter h2{
+
+font-size:45px;
+color:#F7D38C;
+
+}
+
+.newsletter p{
+
+margin:20px auto;
+max-width:650px;
+color:#bbb;
+
+}
+
+.newsletter form{
+
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+margin-top:40px;
+
+}
+
+.newsletter input{
+
+width:400px;
+max-width:90%;
+padding:18px;
+border:none;
+border-radius:50px;
+background:#242424;
+color:white;
+
+}
+
+.newsletter button{
+
+padding:18px 40px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+background:linear-gradient(90deg,#FF4D8D,#8A5BFF);
+color:white;
+font-weight:bold;
+
+}
+
+/* FOOTER */
+
+footer{
+
+background:#111;
+padding:80px 8% 30px;
+
+}
+
+.footer-grid{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:40px;
+
+}
+
+.footer-grid h2,
+.footer-grid h3{
+
+color:#F7D38C;
+margin-bottom:20px;
+
+}
+
+.footer-grid a{
+
+display:block;
+margin:12px 0;
+text-decoration:none;
+color:#ddd;
+transition:.3s;
+
+}
+
+.footer-grid a:hover{
+
+color:#F7D38C;
+
+}
+
+footer hr{
+
+margin:40px 0;
+border:.5px solid #333;
+
+}
+
+.copyright{
+
+text-align:center;
+color:#777;
+
+}
+
+/* BACK TO TOP */
+
+#topBtn{
+
+position:fixed;
+bottom:30px;
+right:30px;
+width:55px;
+height:55px;
+border:none;
+border-radius:50%;
+background:linear-gradient(90deg,#FF4D8D,#8A5BFF);
+color:white;
+font-size:22px;
+cursor:pointer;
+display:none;
+box-shadow:0 10px 25px rgba(0,0,0,.4);
+
+}
+
+</style>
+
+<script>
+
+/* BACK TO TOP */
+
+const topBtn=document.getElementById("topBtn");
+
+window.onscroll=function(){
+
+if(document.documentElement.scrollTop>400){
+
+topBtn.style.display="block";
+
+}else{
+
+topBtn.style.display="none";
+
+}
+
+};
+
+topBtn.onclick=function(){
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+};
+
+</script>
+<!-- ========================= -->
+<!-- PAGE LOADER -->
+<!-- ========================= -->
+
+<div id="loader">
+
+<div class="spinner"></div>
+
+<h2>SZN.ENT</h2>
+
+</div>
+
+<!-- MOBILE MENU -->
+
+<div class="menu-btn" onclick="toggleMenu()">
+
+☰
+
+</div>
+
+<style>
+
+/* LOADER */
+
+#loader{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#121212;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:99999;
+transition:1s;
+
+}
+
+.spinner{
+
+width:70px;
+height:70px;
+border:6px solid rgba(255,255,255,.15);
+border-top:6px solid #F7D38C;
+border-radius:50%;
+animation:spin 1s linear infinite;
+
+}
+
+#loader h2{
+
+margin-top:25px;
+color:#F7D38C;
+letter-spacing:3px;
+
+}
+
+@keyframes spin{
+
+100%{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+/* MOBILE */
+
+.menu-btn{
+
+display:none;
+position:fixed;
+top:20px;
+right:20px;
+font-size:30px;
+background:#1B1B1B;
+padding:12px 18px;
+border-radius:12px;
+cursor:pointer;
+z-index:10000;
+
+}
+
+@media(max-width:900px){
+
+.menu-btn{
+
+display:block;
+
+}
+
+nav ul{
+
+position:fixed;
+top:80px;
+left:-100%;
+width:100%;
+background:#121212;
+display:flex;
+flex-direction:column;
+padding:40px;
+transition:.4s;
+
+}
+
+nav ul.active{
+
+left:0;
+
+}
+
+}
+
+/* SCROLL REVEAL */
+
+.reveal{
+
+opacity:0;
+transform:translateY(60px);
+transition:1s;
+
+}
+
+.reveal.show{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+/* FLOATING PARTICLES */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+width:300px;
+height:300px;
+
+background:#8A5BFF33;
+
+filter:blur(120px);
+
+top:-80px;
+left:-100px;
+
+z-index:-1;
+
+}
+
+body::after{
+
+content:"";
+
+position:fixed;
+
+width:280px;
+height:280px;
+
+background:#FF4D8D22;
+
+filter:blur(120px);
+
+bottom:-80px;
+right:-100px;
+
+z-index:-1;
+
+}
+
+</style>
+
+<script>
+
+/* LOADER */
+
+window.onload=function(){
+
+setTimeout(()=>{
+
+document.getElementById("loader").style.opacity="0";
+
+setTimeout(()=>{
+
+document.getElementById("loader").style.display="none";
+
+},1000);
+
+},1800);
+
+};
+
+/* MOBILE MENU */
+
+function toggleMenu(){
+
+document.querySelector("nav ul").classList.toggle("active");
+
+}
+
+/* SCROLL REVEAL */
+
+const reveals=document.querySelectorAll("section");
+
+window.addEventListener("scroll",()=>{
+
+reveals.forEach(sec=>{
+
+const top=sec.getBoundingClientRect().top;
+
+if(top<window.innerHeight-100){
+
+sec.classList.add("show");
+sec.classList.add("reveal");
+
+}
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>
+
+
+<script>
+
+let slides=document.querySelectorAll(".slide");
+
+let current=0;
+
+setInterval(()=>{
+
+slides[current].classList.remove("active");
+
+current=(current+1)%slides.length;
+
+slides[current].classList.add("active");
+
+},5000);
+
+</script>
